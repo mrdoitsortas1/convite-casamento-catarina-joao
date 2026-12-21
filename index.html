@@ -458,6 +458,12 @@ body.welcome-lock { overflow: hidden !important; }
         input.value = nomesAnteriores[i] || '';
         input.required = !resto.hidden;
 
+        // O primeiro nome é sempre o indicado no início do questionário.
+        if (i === 0) {
+          input.value = document.getElementById('nome').value;
+          input.readOnly = true;
+        }
+
         label.appendChild(input);
         bloco.appendChild(label);
         listaNomes.appendChild(bloco);
@@ -710,10 +716,19 @@ body.welcome-lock { overflow: hidden !important; }
         .guardarResposta(dados);
     });
 
+    // Atualiza o primeiro nome do grupo enquanto se escreve.
+    document.getElementById('nome').addEventListener('input', function() {
+      const primeiro = listaNomes.querySelector('input');
+      if (primeiro) primeiro.value = this.value;
+    });
+
+    // Copia o nome também quando se escolhe a presença (preenchimento automático).
+    form.addEventListener('change', criarCamposNomes);
+
     // Estado inicial da página.
     atualizarNumeroPessoas();
     atualizarPresenca();
-  </script></div></div></section><footer class="py-16 bg-primary text-center"><div style="opacity:1"><p class="font-script text-5xl text-primary-foreground mb-2">Catarina &amp; João<p class="text-sm text-primary-foreground/80 font-body tracking-wide">10 de julho de 2027<p class="text-sm text-primary-foreground/80 font-body tracking-wide" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:8px"><span style="white-space:nowrap">Catarina 926850538</span><span aria-hidden="true" style="display:inline-block;width:1px;height:14px;background:currentColor;opacity:.45;margin:0 14px"></span><span style="white-space:nowrap">João 925429018</span></p><p class="text-xs text-primary-foreground/60 font-body" style="margin-top:8px">Com todo o nosso amor</p></p></p></div></footer>
+  </script></div></div></section><footer class="py-16 bg-primary text-center"><div style="opacity:1"><p class="font-script text-5xl text-primary-foreground mb-2">Catarina &amp; João<p class="text-sm text-primary-foreground/80 font-body tracking-wide">10 de julho de 2027<p class="text-sm text-primary-foreground/80 font-body tracking-wide" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:8px"><span style="white-space:nowrap">Catarina 926 850 538</span><span aria-hidden="true" style="display:inline-block;width:1px;height:14px;background:currentColor;opacity:.45;margin:0 14px"></span><span style="white-space:nowrap">João 925 429 018</span></p><p class="text-xs text-primary-foreground/60 font-body" style="margin-top:8px">Com todo o nosso amor</p></p></p></div></footer>
 <script>(function(){
  const root=document.getElementById('wedding-random-slideshow'); if(!root||root.dataset.ready)return; root.dataset.ready='1';
  const imgs=Array.from(root.querySelectorAll('.wrs-slide')); const dots=Array.from(root.querySelectorAll('.wrs-dot'));
