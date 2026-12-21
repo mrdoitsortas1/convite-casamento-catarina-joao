@@ -233,6 +233,38 @@ body.welcome-lock { overflow: hidden !important; }
       font-size: 13px;
       margin-top: 7px;
     }
+#rsvp-form-root .agradecimento{
+      text-align: center;
+      padding: 36px 8px;
+      color: #6b705c;
+    }
+#rsvp-form-root .agradecimento:focus{ outline: none; }
+#rsvp-form-root .agradecimento-titulo{
+      font-family: var(--font-script, "Pinyon Script", cursive);
+      font-size: clamp(36px, 9vw, 48px);
+      line-height: 1.2;
+      margin: 0 0 14px;
+    }
+#rsvp-form-root .agradecimento-divisor{
+      width: 64px;
+      height: 1px;
+      margin: 0 auto 18px;
+      background: #6b705c;
+      opacity: .4;
+    }
+#rsvp-form-root .agradecimento-texto{
+      font-family: var(--font-display, "Cormorant Garamond", serif);
+      font-size: 24px;
+      line-height: 1.45;
+      max-width: 22em;
+      margin: 0 auto;
+    }
+#rsvp-form-root .agradecimento-assinatura{
+      font-family: var(--font-script, "Pinyon Script", cursive);
+      font-size: 34px;
+      line-height: 1.3;
+      margin: 26px 0 0;
+    }
 #rsvp-form-root [hidden]{
       display: none !important;
     }
@@ -341,6 +373,13 @@ body.welcome-lock { overflow: hidden !important; }
       </button>
 <div class="estado" id="estado" role="status"></div>
 </form>
+<!-- Mensagem que substitui o questionário depois do envio -->
+<div class="agradecimento" hidden="" id="agradecimento" role="status" tabindex="-1">
+<p class="agradecimento-titulo">Obrigado pela tua resposta!</p>
+<div class="agradecimento-divisor" aria-hidden="true"></div>
+<p class="agradecimento-texto" id="agradecimentoTexto"></p>
+<p class="agradecimento-assinatura">Catarina &amp; João</p>
+</div>
 </main>
 <script>
     const SIM = 'Sim, claro! Não poderei faltar 😍';
@@ -645,29 +684,20 @@ body.welcome-lock { overflow: hidden !important; }
       };
 
       google.script.run
-        .withSuccessHandler(function(mensagem) {
-          estado.textContent = mensagem;
-          estado.style.color = 'green';
+        .withSuccessHandler(function() {
+          // Substitui o questionário pela mensagem de agradecimento.
+          document.getElementById('agradecimentoTexto').innerHTML =
+            dados.presenca === SIM
+              ? 'Contamos contigo no dia <strong>10 de julho de 2027</strong>!'
+              : 'Temos muita pena que não possas estar presente.';
 
-          form.reset();
+          const agradecimento =
+            document.getElementById('agradecimento');
 
-          numeroPessoas = 1;
-          numeroCriancas = 1;
-          proximoIdIdade = 0;
-
-          valoresIdades.clear();
-          listaIdades.replaceChildren();
-
-          atualizarNumeroPessoas();
-          valorCriancas.textContent = '1';
-
-          resto.hidden = true;
-          secaoNumeroCriancas.hidden = true;
-          secaoIdades.hidden = true;
-          alergias.required = false;
-
-          enviar.disabled = false;
-          enviar.textContent = 'Enviar resposta';
+          form.hidden = true;
+          agradecimento.hidden = false;
+          agradecimento.focus({ preventScroll: true });
+          agradecimento.scrollIntoView({ behavior: 'smooth', block: 'center' });
         })
         .withFailureHandler(function(erro) {
           estado.textContent =
